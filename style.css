@@ -1,0 +1,678 @@
+@charset "UTF-8";
+
+/*
+
+Nugget Name: Onyx - Form validation with Google invisible reCaptcha, Ajax request and reCaptcha PHP validation
+Nugget URI: http://onyxdev.net/files/battlefield/javascript/form-validation-google-invisible-recaptcha-ajax/
+Author: Obada Qawwas
+Author URI: http://www.onyxdev.net/
+Version: 1.1
+
+*/
+
+
+/************************************************************
+
+	Main Styles
+
+*************************************************************/
+html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-shadow: rgba(0,0,0,.01) 0 0 1px;
+    text-rendering: optimizeLegibility;
+}
+
+body {
+    position: relative;
+	font-family: 'Open Sans', Arial, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+    font-size: 14px;
+    color: rgba(191, 251, 255, .5);
+    letter-spacing: .25px;
+
+    background-color: rgba(116,163,166,1);
+    background: -moz-linear-gradient(45deg, rgba(116,163,166,1) 0%, rgba(82,119,122,1) 100%);
+    background: -webkit-gradient(left bottom, right top, color-stop(0%, rgba(116,163,166,1)), color-stop(100%, rgba(82,119,122,1)));
+    background: -webkit-linear-gradient(45deg, rgba(116,163,166,1) 0%, rgba(82,119,122,1) 100%);
+    background: -o-linear-gradient(45deg, rgba(116,163,166,1) 0%, rgba(82,119,122,1) 100%);
+    background: -ms-linear-gradient(45deg, rgba(116,163,166,1) 0%, rgba(82,119,122,1) 100%);
+    background: linear-gradient(45deg, rgba(116,163,166,1) 0%, rgba(82,119,122,1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#74a3a6', endColorstr='#52777a', GradientType=1 );
+}
+
+body:before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    opacity: .3;
+    content: "";
+    background-color: rgba(116,163,166,1);
+    background-image: url(assets/images/emre-gencer-62628.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-blend-mode: overlay;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+* {
+    outline: 0;
+}
+
+a,
+a:hover,
+a:focus {
+	text-decoration: none;
+}
+
+a:focus,
+a:hover,
+button:focus,
+button:hover {
+    outline: none;
+    color: #2b2b2b;
+}
+
+button {
+	cursor: pointer;
+    border: 0px;
+}
+
+* {
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+::selection {
+    background: #e84158; color: #ffffff;
+}
+::-moz-selection {
+    background: #e84158; color: #ffffff;
+}
+::-webkit-selection {
+    background: #e84158; color: #ffffff;
+}
+
+
+/*** Form fields ***/
+input {
+    cursor: default;
+}
+input:focus {
+    outline: 0;
+}
+label {
+    margin-bottom: 0;
+}
+input[type=submit] {
+    cursor: pointer;
+}
+input:not([readonly]):not([type="radio"]):not([type="checkbox"]),
+textarea,
+select {
+    outline: 0;
+    width: 100%;
+}
+
+
+
+/************************************************************
+
+    Common styles
+
+*************************************************************/
+
+
+/* Transitions
+*************************************/
+.form-container input,
+.form-container textarea {
+    -webkit-transition: all .15s ease-in-out;
+       -moz-transition: all .15s ease-in-out;
+        -ms-transition: all .15s ease-in-out;
+         -o-transition: all .15s ease-in-out;
+            transition: all .15s ease-in-out;
+}
+
+.loading-container,
+.loading-spinner  {
+    -webkit-transition: all .35s ease-in-out;
+       -moz-transition: all .35s ease-in-out;
+        -ms-transition: all .35s ease-in-out;
+         -o-transition: all .35s ease-in-out;
+            transition: all .35s ease-in-out;
+}
+
+.btn-icon:after {
+    -webkit-transition: all .6s cubic-bezier(0.7,0,0.3,1);
+       -moz-transition: all .6s cubic-bezier(0.7,0,0.3,1);
+        -ms-transition: all .6s cubic-bezier(0.7,0,0.3,1);
+         -o-transition: all .6s cubic-bezier(0.7,0,0.3,1);
+            transition: all .6s cubic-bezier(0.7,0,0.3,1);
+}
+
+
+/* Links and buttons
+*************************************/
+.btn-icon {
+    position: relative;
+    display: block;
+    width: calc(100% - 46px);
+    font-family: "Montserrat", Arial, Sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 14px 17px;
+    letter-spacing: .5px;
+    white-space: nowrap;
+}
+.btn-icon:after {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    bottom: 0;
+    content: "\f054";
+    font-family: 'FontAwesome';
+    speak: none;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    background-color: #4e4e4e;
+    text-align: center;
+    right: -45px;
+    font-size: 12px;
+    width: 45px;
+    line-height: 48px;
+}
+.btn-icon[disabled] {
+    cursor: not-allowed;
+    opacity: .5;
+}
+.btn-icon:not([disabled]):hover:after {
+    left: 0;
+    width: calc(100% + 45px);
+}
+.btn-icon:not(.light),
+.btn-icon.dark {
+    background-color: rgba(116,163,166,1);
+    color: #fff;
+}
+.btn-icon:not(.light):after,
+.btn-icon.dark:after {
+    background-color: rgba(82,119,122,1);
+    color: #fff;
+}
+.btn-icon.light {
+    background-color: #fff;
+    color: #2b2b2b;
+}
+.btn-icon.light:after {
+    background-color: #a6a6a6;
+    color: #fff;
+}
+
+
+/* Loading spinner
+*************************************/
+.ajax-loader .loading-spinner {
+    opacity: 1;
+    visibility: visible;
+}
+.ajax-loader .loading-container {
+    opacity: 1;
+    visibility: visible;
+}
+.loading-container {
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: transparent;
+    z-index: 1;
+}
+form.ajax-loader > *:not(.loading-container):not(.form-head) {
+    opacity: .5;
+    pointer-events: none;
+    user-select: none;
+}
+.loading-spinner {
+    opacity: 0;
+    visibility: hidden;
+    width:29px;
+    height:29px;
+    margin:auto;
+    opacity: .85;
+    z-index: 9;
+
+    -webkit-transition-delay: .35s;
+       -moz-transition-delay: .35s;
+        -ms-transition-delay: .35s;
+         -o-transition-delay: .35s;
+            transition-delay: .35s;
+}
+.loading-spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-right: -50%;
+    transform: translate(-50%, -50%);
+}
+.loading-spinner > div {
+    position:absolute;
+    background-color:rgb(255,255,255);
+    height:5px;
+    width:5px;
+    border-radius:3px;
+        -o-border-radius:3px;
+        -ms-border-radius:3px;
+        -webkit-border-radius:3px;
+        -moz-border-radius:3px;
+    animation-name:onyx-fade;
+        -o-animation-name:onyx-fade;
+        -ms-animation-name:onyx-fade;
+        -webkit-animation-name:onyx-fade;
+        -moz-animation-name:onyx-fade;
+    animation-duration:1.2s;
+        -o-animation-duration:1.2s;
+        -ms-animation-duration:1.2s;
+        -webkit-animation-duration:1.2s;
+        -moz-animation-duration:1.2s;
+    animation-iteration-count:infinite;
+        -o-animation-iteration-count:infinite;
+        -ms-animation-iteration-count:infinite;
+        -webkit-animation-iteration-count:infinite;
+        -moz-animation-iteration-count:infinite;
+    animation-direction:normal;
+        -o-animation-direction:normal;
+        -ms-animation-direction:normal;
+        -webkit-animation-direction:normal;
+        -moz-animation-direction:normal;
+}
+.circle_01{
+    left:0;
+    top:12px;
+    animation-delay:0.45s;
+        -o-animation-delay:0.45s;
+        -ms-animation-delay:0.45s;
+        -webkit-animation-delay:0.45s;
+        -moz-animation-delay:0.45s;
+}
+
+.circle_02{
+    left:3px;
+    top:3px;
+    animation-delay:0.6s;
+        -o-animation-delay:0.6s;
+        -ms-animation-delay:0.6s;
+        -webkit-animation-delay:0.6s;
+        -moz-animation-delay:0.6s;
+}
+.circle_03{
+    left:12px;
+    top:0;
+    animation-delay:0.75s;
+        -o-animation-delay:0.75s;
+        -ms-animation-delay:0.75s;
+        -webkit-animation-delay:0.75s;
+        -moz-animation-delay:0.75s;
+}
+.circle_04{
+    right:3px;
+    top:3px;
+    animation-delay:0.9s;
+        -o-animation-delay:0.9s;
+        -ms-animation-delay:0.9s;
+        -webkit-animation-delay:0.9s;
+        -moz-animation-delay:0.9s;
+}
+.circle_05{
+    right:0;
+    top:12px;
+    animation-delay:1.05s;
+        -o-animation-delay:1.05s;
+        -ms-animation-delay:1.05s;
+        -webkit-animation-delay:1.05s;
+        -moz-animation-delay:1.05s;
+}
+.circle_06{
+    right:3px;
+    bottom:3px;
+    animation-delay:1.2s;
+        -o-animation-delay:1.2s;
+        -ms-animation-delay:1.2s;
+        -webkit-animation-delay:1.2s;
+        -moz-animation-delay:1.2s;
+}
+.circle_07{
+    left:12px;
+    bottom:0;
+    animation-delay:1.35s;
+        -o-animation-delay:1.35s;
+        -ms-animation-delay:1.35s;
+        -webkit-animation-delay:1.35s;
+        -moz-animation-delay:1.35s;
+}
+.circle_08{
+    left:3px;
+    bottom:3px;
+    animation-delay:1.5s;
+        -o-animation-delay:1.5s;
+        -ms-animation-delay:1.5s;
+        -webkit-animation-delay:1.5s;
+        -moz-animation-delay:1.5s;
+}
+
+@keyframes onyx-fade {
+    0%{
+        background-color:rgb(0,0,0);
+    }
+
+    100%{
+        background-color:rgb(255,255,255);
+    }
+}
+@-o-keyframes onyx-fade {
+    0%{
+        background-color:rgb(0,0,0);
+    }
+
+    100%{
+        background-color:rgb(255,255,255);
+    }
+}
+@-ms-keyframes onyx-fade {
+    0%{
+        background-color:rgb(0,0,0);
+    }
+
+    100%{
+        background-color:rgb(255,255,255);
+    }
+}
+@-webkit-keyframes onyx-fade {
+    0%{
+        background-color:rgb(0,0,0);
+    }
+
+    100%{
+        background-color:rgb(255,255,255);
+    }
+}
+@-moz-keyframes onyx-fade {
+    0%{
+        background-color:rgb(0,0,0);
+    }
+
+    100%{
+        background-color:rgb(255,255,255);
+    }
+}
+
+
+
+/************************************************************
+
+    Sections
+
+*************************************************************/
+
+/* Wrapper
+*************************************/
+.wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+.wrapper > section {
+    display: inline-flex;
+}
+
+/* BGs
+*************************************/
+.full-dark-bg {
+    background-color: rgba(10, 21, 22, .5);
+}
+
+
+/************************************************************
+
+    Registration page
+
+*************************************************************/
+
+/* Form
+*************************************/
+.form-container {
+    padding: 60px 80px;
+    font-size: 13px;
+    min-height: 100vh;
+}
+
+
+/* Form head
+*************************************/
+.form-head {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+}
+.form-head {
+    padding-bottom: 40px;
+}
+.permanent-id {
+    font-family: "Montserrat", Arial, Sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(191, 251, 255, .9);
+    background-color: transparent;
+    border: 0px;
+    width: auto;
+}
+.validation-errors {
+    color: rgba(191, 255, 253, 1);
+    line-height: 27px;
+    flex-direction: column;
+    flex-wrap: wrap;
+    color: rgba(191, 255, 253, 1);
+    display: none;
+}
+.validation-errors > * {
+    display: block;
+    font-size: 13px;
+    white-space: nowrap;
+    line-height: 1.5;
+}
+.validation-errors > *:before {
+    content: "\f06a";
+    display: inline-block;
+    font-family: FontAwesome;
+    font-size: 16px;
+    margin-right: 10px;
+}
+
+
+/* Form grid
+*************************************/
+.form-container > form.row {
+    position: relative;
+    margin-top: -7px;
+    margin-bottom: -7px;
+    margin-right: -7px;
+    margin-left: -7px;
+}
+.form-container > form.row.onyx-gap > div:not(.loading-spinner) {
+    margin-top: 7px;
+    margin-bottom: 7px;
+    padding-right: 7px;
+    padding-left: 7px;
+}
+
+
+/* Form fields
+*************************************/
+.form-container input:not([readonly]),
+.form-container textarea {
+    background-color: rgba(191, 251, 255, .05);
+    border: 1px solid rgba(191, 251, 255, .2);
+    padding: 8px 12px;
+    color: rgba(191, 251, 255, .9);
+}
+.form-container input:not([readonly]):focus,
+.form-container textarea:focus {
+    border: 1px solid rgba(191, 251, 255, .8);
+}
+.form-container select {
+    -webkit-appearance: none;
+       -moz-appearance: none;
+            appearance: none;
+    background-color: rgba(191, 251, 255, .05);
+    padding: 8px 12px;
+    border-radius: 0;
+    color: rgba(191, 251, 255, .6);
+}
+.form-container div select {
+    border: 1px solid rgba(191, 251, 255, .2);
+}
+.form-container div.has-error select {
+    border: 1px solid rgba(191, 255, 253, 1);
+}
+.form-container div.has-success select {
+    border: 1px solid #4bb543;
+}
+.form-container .select-wrapper {
+    position: relative;
+}
+.form-container .select-wrapper:after {
+    content: "\f0d7";
+    font-family: 'FontAwesome';
+    display: block;
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(191, 251, 255, .6);
+    font-size: 12px;
+}
+
+/* Form placeholder color */
+.form-container input::-webkit-input-placeholder {
+    color: rgba(191, 251, 255, .6);
+    -webkit-transition: all .1s ease-in-out;
+    transition: all .1s ease-in-out;
+}
+.form-container input:-moz-placeholder {
+    color: rgba(191, 251, 255, .6);
+    -moz-transition: all .1s ease-in-out;
+    transition: all .1s ease-in-out;
+}
+.form-container input::-moz-placeholder {
+    color: rgba(191, 251, 255, .6);
+    -moz-transition: all .1s ease-in-out;
+    transition: all .1s ease-in-out;
+}
+.form-container input:-ms-input-placeholder {
+    color: rgba(191, 251, 255, .6);
+    -ms-transition: all .1s ease-in-out;
+    transition: all .1s ease-in-out;
+}
+.form-container input:focus::-webkit-input-placeholder {
+    color: rgba(191, 251, 255, .9);
+}
+.form-container input:focus:-moz-placeholder {
+    color: rgba(191, 251, 255, .9);
+}
+.form-container input:focus::-moz-placeholder {
+    color: rgba(191, 251, 255, .9);
+}
+.form-container input:focus:-ms-input-placeholder {
+    color: rgba(191, 251, 255, .9);
+}
+
+
+/* Fields validate
+*************************************/
+.form-container input:not([readonly])[not-valid],
+.form-container .has-error input:not([readonly]),
+.form-container .has-error textarea {
+    border: 1px solid rgba(191, 255, 253, 1);
+}
+.form-container input:not([readonly])[valid],
+.form-container .has-success input:not([readonly]) {
+    border: 1px solid #4bb543;
+    color: rgba(191, 251, 255, .6);
+}
+/* Form placeholder color */
+.form-container .has-success input:not([readonly])::-webkit-input-placeholder {
+    color: rgba(11, 157, 1, 0.75);
+    -webkit-transition: all .1s ease-in-out;
+    transition: all .1s ease-in-out;
+}
+.form-container .has-success input:not([readonly]):-moz-placeholder {
+    color: rgba(11, 157, 1, 0.75);
+    -moz-transition: all .1s ease-in-out;
+    transition: all .1s ease-in-out;
+}
+.form-container .has-success input:not([readonly])::-moz-placeholder {
+    color: rgba(11, 157, 1, 0.75);
+    -moz-transition: all .1s ease-in-out;
+    transition: all .1s ease-in-out;
+}
+.form-container .has-success input:not([readonly]):-ms-input-placeholder {
+    color: rgba(11, 157, 1, 0.75);
+    -ms-transition: all .1s ease-in-out;
+    transition: all .1s ease-in-out;
+}
+.form-container input:focus::-webkit-input-placeholder {
+    color: rgba(191, 251, 255, .9);
+}
+.form-container input:focus:-moz-placeholder {
+    color: rgba(191, 251, 255, .9);
+}
+.form-container input:focus::-moz-placeholder {
+    color: rgba(191, 251, 255, .9);
+}
+.form-container input:focus:-ms-input-placeholder {
+    color: rgba(191, 251, 255, .9);
+}
+.form-container div i {
+    display: block;
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 15px;
+}
+.form-container div.has-error {
+    color: rgba(191, 255, 253, 1);
+}
+.form-container div.has-error i {
+    color: rgba(191, 255, 253, 1);
+}
+.form-container div.has-success i {
+    color: #4bb543;
+}
+
+.form-container input[type="radio"],
+.form-container input[type="checkbox"] {
+    display: inline-block;
+    margin-right: 5px;
+}
+
+
+/* Recaptcha: ;
+*************************************/
+.form-container .recaptcha {
+    margin-top: 7px;
+    margin-bottom: 8px;
+}
+
