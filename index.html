@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html lang="en-US">
+  <head>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+	<!-- Viewport -->
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+
+	<title>Onyx - Form validation, Google invisible reCaptcha, Ajax request and reCaptcha PHP validation</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="http://onyxdev.net/files/assets/images/favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="http://onyxdev.net/files/assets/images/favicons/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="http://onyxdev.net/files/assets/images/favicons/favicon-16x16.png" sizes="16x16">
+    <link rel="manifest" href="http://onyxdev.net/files/assets/images/favicons/manifest.json">
+    <link rel="mask-icon" href="http://onyxdev.net/files/assets/images/favicons/safari-pinned-tab.svg" color="#74a3a6">
+    <link rel="shortcut icon" href="http://onyxdev.net/files/assets/images/favicons/favicon.ico">
+    <meta name="msapplication-config" content="http://onyxdev.net/files/assets/images/favicons/browserconfig.xml">
+    <meta name="theme-color" content="#74a3a6">
+
+	<!-- Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Montserrat:300,500,600,700|Open+Sans" rel="stylesheet">
+	
+	<!-- Libraries/Plugins -->
+	<link id="bootstrap-css" href="assets/css/bootstrap.min.css" rel="stylesheet">
+
+	<!-- Icons Library -->
+	<link id="font-awesome-css" href="assets/css/font-awesome.min.css" rel="stylesheet">
+
+	<!-- Main CSS -->
+	<link id="onyx-css" href="style.css" rel="stylesheet">
+
+</head>
+<body>
+
+	<!-- Wrapper -->
+	<div class="wrapper">
+
+		<!-- Registeration section -->
+		<section class="container-fluid">
+
+				<div class="row">
+					<div class="col-xl-4 offset-xl-4 col-lg-6 offset-lg-3 col-md-12 full-dark-bg form-container">
+						<form action="#" method="post" class="row onyx-gap">
+
+							<div class="form-head col-12">
+								<input type="text" readonly="readonly" value="ID: #54357782" class="permanent-id" name="permanent-id">
+								<div class="validation-errors"></div>
+							</div>
+
+							<!-- Fields -->
+							<div class="col-md-6 col-sm-12 form-group">
+    							<input type="text" 
+    								   class="styled-form__input form-control" 
+    								   placeholder="Type your fullname please..." 
+    								   name="fullname" 
+    								   minlength="2" 
+    								   maxlength="15" 
+    								   data-bv-notempty-message="Fullname field is required." 
+    								   data-bv-stringlength-message="Please type a valid value." 
+    								   required>
+							</div>
+							<div class="col-md-6 col-sm-12 form-group">
+    							<input type="password" 
+    								   class="styled-form__input form-control" 
+    								   placeholder="Type your password please..." 
+    								   name="password" 
+    								   minlength="6" 
+    								   maxlength="15" 
+    								   data-bv-notempty-message="Password field is required." 
+    								   data-bv-stringlength-message="Please type a valid value." 
+    								   required>
+							</div>
+							<div class="col-12 form-group">
+    							<input type="email" 
+                                       class="styled-form__input form-control" 
+                                       placeholder="Types your email please..." 
+                                       name="email" 
+                                       data-bv-notempty-message="E-mail field is required." 
+                                       data-bv-emailaddress-message="Please type a valid email." 
+                                       required>
+							</div>
+							<div class="col-md-6 col-sm-12 form-group">
+    							<input type="tel" 
+                                       class="styled-form__input form-control" 
+                                       placeholder="Type your telephone..." 
+                                       name="telephone" 
+                                       minlength="9" 
+                                       maxlength="15" 
+                                       data-bv-notempty-message="Telephone field is required." 
+                                       data-bv-stringlength-message="Please type a valid telephone number." 
+                                       required>
+							</div>
+							<div class="col-md-6 col-sm-12 select-wrapper">
+								<select name="university">
+									<option value="default">University</option>
+									<option value="test">Test</option>
+									<option value="test">Test</option>
+									<option value="test">Test</option>
+									<option value="test">Test</option>
+								</select>
+							</div>
+							<div class="col-12 form-group">
+								<label for="contract">
+									<input type="checkbox" 
+										   id="contract" 
+										   name="contract" 
+										   class="form-control" 
+										   value="contract" 
+	                                       data-bv-notempty-message="Lorem ipsum dolor sit amet field is required." 
+	                                       data-bv-stringlength-message="Please check Lorem ipsum dolor sit amet." 
+										   required> 
+										Lorem ipsum dolor sit amet.
+									</label>
+							</div>
+							<div class="col-md-6 col-sm-12">
+								<label for="sms-alert">
+									<input type="checkbox" 
+										   id="sms-alert" 
+										   name="sms-alert" 
+										   value="sms-alert"> 
+									Quisque ullamcorper.
+								</label>
+							</div>
+							<div class="col-md-6 col-sm-12">
+								<label for="email-alert">
+									<input type="checkbox" 
+										   id="email-alert" 
+										   name="email-alert" 
+										   value="email-alert"> 
+										Nunc suscipit erat.
+									</label>
+							</div>
+							<div class="col-12">
+								<div class="recaptcha"></div>
+							</div>
+							<div class="col-12">
+								<button type="submit" name="submit" class="btn-icon">Continue</button>
+							</div>
+						</form>
+					</div>
+				</div>
+
+		</section>
+
+	</div>
+	<!-- /Wrapper -->
+
+	<!-- JQuery -->
+	<script src="assets/js/jquery-1.10.2.min.js"></script>
+
+	<!-- Swiper Slider -->
+	<script src="assets/js/bootstrapValidator.min.js"></script>
+
+	<!-- Google Recaptcha -->
+	<script src="https://google.com/recaptcha/api.js?onload=initRecaptcha&render=explicit"></script>
+
+	<!-- Main JS file -->
+	<script src="assets/js/scripts.js"></script>
+
+</body>
+</html>
